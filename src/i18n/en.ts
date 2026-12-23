@@ -1,6 +1,7 @@
 export interface Translations {
   appTagline: string;
   localBadge: string;
+  guide: { title: string; steps: string[] };
   samples: {
     label: string;
     buck: string;
@@ -172,6 +173,16 @@ export interface Translations {
 export const en: Translations = {
   appTagline: 'Local Scientific & Engineering Plot Digitizer',
   localBadge: '100% LOCAL · ZERO UPLOAD',
+  guide: {
+    title: 'Quick start',
+    steps: [
+      'Try the default Buck sample with the sample auto-calibration button. For your own plot, open an image or paste a screenshot with Ctrl+V.',
+      'For a new image, select linear or Log10 scales. Enter two widely spaced tick values per axis and click their positions as prompted (X1, X2, Y1, Y2). Log ticks must be positive.',
+      'Press R and drag around the plot, excluding the legend. Press I and click the solid interior of a curve. Check the overlay.',
+      'Raise the color tolerance for gaps or lower it for false matches. Press B to mask distractions. Add a series before picking another curve.',
+      'Finally press A to add or drag points and D to delete. Check the table, then download CSV from Export.',
+    ],
+  },
   samples: {
     label: 'Samples',
     buck: 'Hardware Datasheet (Buck Semi-Log)',

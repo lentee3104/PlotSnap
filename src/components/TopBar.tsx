@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   Upload,
   Keyboard,
+  BookOpen,
   Languages,
   Sparkles,
   LineChart,
@@ -36,6 +37,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   calibrationResult,
   onOpenShortcuts,
 }) => {
+  const guide = useRef<HTMLDialogElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -157,6 +159,31 @@ export const TopBar: React.FC<TopBarProps> = ({
           <Languages className="w-3.5 h-3.5 text-sky-400" />
           <span className="font-mono">{locale === 'zh' ? 'EN' : '中文'}</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => guide.current?.showModal()}
+          title={t.guide.title}
+          aria-label={t.guide.title}
+          className="flex items-center gap-1 p-1.5 text-xs text-slate-200 hover:bg-slate-800 cursor-pointer"
+        >
+          <BookOpen className="size-4" />
+          <span className="hidden xl:inline">{t.guide.title}</span>
+        </button>
+        <dialog
+          ref={guide}
+          aria-labelledby="guide-title"
+          onKeyDown={(event) => event.stopPropagation()}
+          className="m-auto w-md max-w-[92vw] max-h-[85vh] overflow-auto rounded-md border border-slate-700 bg-slate-900 p-6 text-slate-100 backdrop:bg-black/60 select-text"
+        >
+          <h2 id="guide-title" className="font-semibold">{t.guide.title}</h2>
+          <ol className="list-decimal pl-5 my-5 space-y-3 text-sm leading-relaxed text-slate-300 marker:text-sky-300">
+            {t.guide.steps.map(step => <li key={step}>{step}</li>)}
+          </ol>
+          <form method="dialog" className="text-right">
+            <button className="rounded bg-slate-700 px-3 py-1 text-sm cursor-pointer">{t.actions.close}</button>
+          </form>
+        </dialog>
 
         <button
           type="button"
