@@ -2,62 +2,100 @@
 
 # PlotSnap
 
-**把任意一张芯片 Datasheet 曲线或论文图表截图，30 秒还原为亚像素数据、可直接投稿的 Python/MATLAB 复刻脚本，或直接烧进 MCU 的 C 查表数组 —— 100% 本地计算、零上传。**
+**别再对着芯片 Datasheet 半对数曲线拿尺子估读，也别为了复刻一篇顶刊论文图表手点 200 个坐标点。**
 
-*无需注册 · 无需上传保密图纸 · 告别手工点 200 个坐标点*
+*纯前端、100% 本地零上传的科研与工程曲线逆向提数（2D 仿射 / Log10 标定 + CIELAB 抗网格追踪）与出版级代码 / 嵌入式 C LUT 生成工作台。*
 
-[🚀 **立即在线体验 Live Demo**](https://lentee3104.github.io/PlotSnap/) · [🇺🇸 English Documentation](./README.md) · [🐛 反馈问题 / 提需求](https://github.com/lentee3104/PlotSnap/issues)
+[English](./README.md) | **简体中文**
 
-[![Deploy to GitHub Pages](https://github.com/lentee3104/PlotSnap/actions/workflows/deploy.yml/badge.svg)](https://github.com/lentee3104/PlotSnap/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](https://www.typescriptlang.org/)
-[![纯本地零上传](https://img.shields.io/badge/隐私安全-100%25%20纯本地%20·%20零上传-10b981.svg)](#4-保密图纸--未发布实验数据--100-纯本地不泄密)
+[![在线体验 PlotSnap](https://img.shields.io/badge/▶_立即在线使用-PlotSnap_工作台-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://lentee3104.github.io/PlotSnap/)
 
-<br />
-
-<img src="./docs/screenshots/hero-extraction.png" alt="PlotSnap 在密集对数次网格线上自动提取 Buck 转换器三条效率曲线并实时对比预览" width="100%" />
-
-<sub><em>实机截图：面对带密集对数次网格线的 DC-DC Buck Datasheet 效率曲线，数秒内完成 3 条彩色曲线的自动抗网格追踪、原图亚像素叠加核验与右侧实时曲线还原。</em></sub>
+[![Deploy Status](https://img.shields.io/github/actions/workflow/status/lentee3104/PlotSnap/deploy.yml?branch=main&style=flat-square&label=Pages%20部署)](https://github.com/lentee3104/PlotSnap/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/开源协议-MIT-34d399?style=flat-square)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-严格模式-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Local Only](https://img.shields.io/badge/隐私安全-100%25_纯本地零上传-f59e0b?style=flat-square)](#场景-5保密预研芯片手册--未发表实验数据100-纯本地不泄密)
 
 </div>
 
----
+<p align="center">
+  <img src="./docs/screenshots/hero-extraction.png" alt="PlotSnap 半对数 Buck Datasheet 提数工作台 — 在密集对数次网格线上自动提取三条彩色效率曲线并实时还原对比" width="100%" />
+  <br />
+  <em>把任意芯片 Datasheet 曲线截图（如 <code>0.01 A – 10 A</code> 半对数 Buck 效率图）粘贴进来 → 4 点标定后依次点击曲线，CIELAB 感知色差自动穿透密集对数网格线瞬间提取 <code>VIN = 5 V / 12 V / 24 V</code> 三条曲线，右侧同步渲染交互还原图。</em>
+</p>
 
-## 你会在哪些真实场景里离不开 PlotSnap？
-
-只要你曾对着一份 PDF 里的曲线图发愁「作者/厂商怎么不给原始 CSV 数据」，**PlotSnap 就是为你做的**：
-
-### ⚡ 1. 硬件 / 电源 / 嵌入式工程师 —— *扒芯片 Datasheet 曲线，直接出 MCU 固件代码*
-- **芯片选型与功耗估算**：从 TI / ADI / Infineon / MPS 等芯片 PDF 手册里，精准扒取 **DC-DC Buck/Boost 效率 vs. 负载电流（`0.01 A – 10 A` 半对数）**、**LDO PSRR**、**运放波特图**、**磁珠阻抗 vs. 频率（双对数）** 等曲线，直接导出 CSV 做热损耗预算或竞品对比。
-- **一行粘贴进单片机固件（C LUT 彩蛋）**：要把 **NTC 热敏电阻 `R-T` 曲线**、**MOSFET `RDS(on)` 温漂曲线**、**锂电池放电电压-电量曲线** 或 **传感器非线性标定曲线** 写进 MCU？点一下曲线即可导出严格升序的 **`const float[]` C99 头文件（`.h`）**，自带零动态内存、带边界钳位的 `O(log N)` 二分线性插值函数 —— 直接粘进 STM32 / ESP32 / nRF 工程编译，告别手敲几十个浮点数。
-
-### 🔬 2. 科研人员 / 研究生 —— *论文没开源数据？一键复刻对比并出投稿级配图*
-- **复现顶刊 Baseline 对比实验**：审稿人要求把你的实验结果和几篇 IEEE / Nature / Science / arXiv 论文曲线画在同一张图里对比，但原文没附原始数据。`Ctrl+V` 贴入论文截图 → 跨网格线与曲线交叉自动提数 → 一键导出**对齐共享 X 轴的 CSV** 或完整复刻脚本。
-- **出版级配图一键直出**：内置 **IEEE 单栏（3.5 英寸 Times 衬线体 + 内向刻度）**、**Nature 极简（去上/右边框）**、**Datasheet 工程风** 三套 `matplotlib` 模板，自动匹配 `xscale("log")` / `yscale("log")` 并附带 **300 DPI `.pdf` / `.svg` / `.png`** 矢量保存语句，拿来直接改两行就能叠加自己的实验数据投稿。
-- **歪斜老文献扫描件照样准**：遇到扫描歪了 `2°–3°` 甚至轻微剪切变形的老论文图表，PlotSnap 采用 **2D 广义仿射基变换** 自动纠偏，并实时给出倾斜角与坐标轴正交误差（`Δ⊥`）诊断，而非简陋的轴对齐线性插值。
-
-### 🎛️ 3. 控制 / 机械 / 仿真工程师 —— *工程手册曲线秒进 MATLAB / Simulink*
-- 将工程手册或测试报告里的 **电机转矩-转速曲线**、**水泵 H-Q 特性曲线**、**翼型 `Cl/Cd` 极曲线**、**磁滞回线** 或 **材料 S-N 疲劳曲线**，以 **Linear 或 Log10 均匀重采样** 导出为可直接运行的 **MATLAB 脚本**（自动选用 `plot` / `semilogx` / `semilogy` / `loglog`），快速导入 Simulink 查表模块或 SPICE / Python 仿真模型。
-
-### 🛡️ 4. 保密图纸 / 未发布实验数据 —— *100% 纯本地不泄密*
-- 签了 NDA 的预研芯片手册、企业内部实验室测试截图、尚未发表的论文核心曲线，**绝不会上传到任何服务器**。PlotSnap 无后端、无埋点、无图床，所有图像处理与数学计算 100% 在你本机浏览器内存中完成。
+<p align="center">
+  <img src="./docs/screenshots/export-clut.png" alt="PlotSnap 嵌入式 C99 LUT 一键导出 — 直接将提取的 Datasheet 曲线生成 const float 查表数组与二分线性插值函数" width="100%" />
+  <br />
+  <em>提取完的数据不再停留在裸 CSV → 右侧一键导出严格升序 <code>const float[]</code> 嵌入式 <code>lut.h</code> 头文件（自带防越界 <code>O(log N)</code> 二分插值），或直接生成 IEEE 单栏 / Nature 极简 <code>matplotlib</code> 与 MATLAB 复刻脚本。</em>
+</p>
 
 ---
 
-## 从一张截图到可直接编译/投稿的代码（真实输出效果）
+## 你在哪些真实研发 / 科研场景下，明天就会立刻用到 PlotSnap？
 
-<img src="./docs/screenshots/export-clut.png" alt="PlotSnap 将提取的 Datasheet 曲线一键导出为嵌入式 C99 LUT 查表数组与插值函数" width="100%" />
+硬件工程师和科研人员经常被困在 **「PDF 里的曲线图 + 尺子估读 + 手工点几百个像素 + 重写画图/查表代码」** 的低效循环里。**PlotSnap 把整套曲线逆向流程浓缩到一个 1 秒打开的本地工作台里**，直接打穿以下 5 个高频痛点：
+
+### 场景 1：电源 / 硬件选型算热损耗，10 秒精准扒出半对数 Datasheet 曲线
+> **痛点：** 评估 TI / ADI / Infineon / MPS 多颗 Buck 芯片在轻载到重载（`0.01 A – 10 A`）下的效率与温升，PDF 手册只给了一张带密集次网格线的半对数图——肉眼估读稍微偏 1 mm 电流就差出 15%，普通 RGB 取数工具还老被灰黑网格线吸跑。
+>
+> **用 PlotSnap：** 截图 `Ctrl+V` 贴入 → 4 点 Log10 标定（自带 **10× 实时像素放大镜** + 方向键 `±0.5 px` 微调）→ 按 `I` 依次点一下三条彩色曲线，**CIELAB（`CIEDE2000 ΔE`）** 自动过滤灰黑网格线，60 个对数均匀采样点 10 秒提取完毕，直接导出对齐 CSV 做 BOM 损耗对比。
+
+### 场景 2：把 NTC 温敏 / 电池放电 / MOSFET 温漂曲线直接变成单片机固件查表代码（`lut.h`）
+> **痛点：** 嵌入式固件要做 **NTC 热敏电阻 `R–T` 换算**、**锂电池电压-SOC 估测**、**MOSFET `RDS(on)` 温漂补偿** 或 **传感器非线性标定**，把手册曲线手工抄成 50 个浮点数塞进 C 数组既枯燥又极易抄错小数点，还得自己写防越界二分查找。
+>
+> **用 PlotSnap：** 提取曲线后切到右侧 **导出 → C LUT** → 一键生成严格升序的 `static const float xxx_x_lut[] / xxx_y_lut[]` 与零动态内存、带边界钳位的 `O(log N)` 二分线性插值函数，直接粘进 STM32 / ESP32 / nRF 工程编译即用。
+
+### 场景 3：科研投稿回复审稿人，把 3 篇顶刊 Baseline 曲线合进同一张 IEEE / Nature 图
+> **痛点：** 审稿人要求把你的实验曲线和 3 篇 IEEE / Nature / Science / arXiv 论文放在同一坐标系下对比，但作者没公开原始 CSV；提完点之后还要从头调 `matplotlib` 图幅、Times 衬线体、内向刻度、对数轴与 300 DPI 矢量输出。
+>
+> **用 PlotSnap：** 逐一提数后一键导出 **对齐共享 X 轴 CSV**，或直接复制内置的 **IEEE 单栏（3.5 英寸）** / **Nature 极简** `matplotlib` 完整可运行脚本（自动匹配 `xscale("log")` 并附带 300 DPI `.pdf`/`.svg` 保存），往里加一行自己的数据数组就能直接投稿。
+
+### 场景 4：老论文歪斜扫描件、多条曲线来回交叉、图例压在数据区？照样稳稳抠出来
+> **痛点：** 翻旧文献或扫描版工程手册，图片本身倾斜了 `2°–3°`；多条彩色实验曲线在中间来回交叉，图例框里还有同色短线把普通自动追踪拐进图例里。
+>
+> **用 PlotSnap：** 内置 **2D 广义仿射基变换** 自动补偿图像旋转与剪切（顶部实时给出倾斜角与正交误差 `Δ⊥`）；按 `R` 框出数据区 ROI、按 `B` 用**排除掩码画笔**随手涂掉图例与标注文字，再配合去趋势抗交叉跳变过滤，稳稳锁死目标曲线。
+
+### 场景 5：保密预研芯片手册 / 未发表实验数据，100% 纯本地不泄密
+> **痛点：** 签了 NDA 的 Pre-Silicon 器件手册、公司实验室示波器/网分截图、尚未发表的论文核心实验图，绝不敢上传到带云端后端的在线提数网站。
+>
+> **用 PlotSnap：** 纯浏览器前端 Canvas / TypeScript 本地运算，**零后端、零图床、零埋点、零账号登录**——所有图片像素与导出数据全程留在你的本机内存，加载后断网也能照常使用。
+
+---
+
+## 30 秒亲手体验（零安装，也不用自己找图）
+
+直接打开 **[在线工作台 Live Demo](https://lentee3104.github.io/PlotSnap/)**，按下面 3 步立刻感受它的工程顺手度：
+
+1. **10 秒走通半对数 Buck Datasheet 三曲线抗网格提数：**
+   - 页面默认已载入程序化高清渲染的 **DC-DC Buck 半对数效率曲线（`0.01 A – 10 A`）**；
+   - 点击右侧 **一键对齐样例标定点**（或按 `C` 用 **10× 像素放大镜** 亲自标定 `X1/X2/Y1/Y2`）→ 顶部状态栏立刻变绿显示 **`LogX/LinY · Δ⊥ 0.00°`**；
+   - 按快捷键 `I`（取色追踪），在 **蓝（`VIN = 5 V`）→ 红（`12 V`）→ 绿（`24 V`）** 曲线上各点一下 → 左侧三个系列瞬间更新为 `60 点`，原图叠加严丝合缝，右下角实时渲染三条平滑的还原曲线。
+2. **一键切换出版级 Python / MATLAB 与嵌入式 C LUT 代码：**
+   - 点击右侧 **导出** 标签 → 在 **Python** 下切换 **IEEE 单栏 / Nature 极简 / Datasheet 工程风**，可见完整 `np.array` 数据、`ax.set_xscale("log")` 与 300 DPI `.pdf`/`.svg` 保存代码；
+   - 切到 **MATLAB** 自动选用 **`semilogx()`**；切到 **C LUT** 即可预览并复制带 `plotsnap_lut_interp()` 的完整 C99 头文件（`.h`）。
+3. **体验多曲线交叉追踪 & 粘贴你自己的截图：**
+   - 点击顶部 **论文线性** 切换至第 2 张内置样例（3 条互相交叉的动力学曲线），试试 `R`（ROI 框选）与 `B`（涂抹屏蔽图例）；
+   - 想处理自己的图？截完图回到页面直接按 **`Ctrl+V`** 秒开！
+
+---
+
+## 真实代码生成效果预览
 
 <details open>
-<summary><b>🔩 真实导出示例 1：直接粘贴进 MCU 固件的 C99 LUT 查表头文件（点击展开/收起）</b></summary>
+<summary><strong>一键导出的嵌入式 C99 LUT 头文件（可直接粘进 STM32 / ESP32 固件，以 Buck <code>VIN = 12 V</code> 曲线为例）</strong></summary>
 
 ```c
 /* Generated by PlotSnap — Embedded C Lookup Table (LUT) */
+/* X-Axis: Load Current (A) (log10) | Y-Axis: Efficiency (%) (linear) */
 #ifndef BUCK_EFF_LUT_H
 #define BUCK_EFF_LUT_H
 
 #include <stddef.h>
 
+/**
+ * Piecewise linear interpolation over a strictly ascending lookup table.
+ * Out-of-range inputs are safely clamped to endpoints.
+ */
 static inline float buck_eff_lut_interp(
     const float *x_lut, const float *y_lut, size_t len, float x
 ) {
@@ -73,20 +111,26 @@ static inline float buck_eff_lut_interp(
     return (dx <= 0.0f) ? y_lut[lo] : y_lut[lo] + ((x - x_lut[lo]) / dx) * (y_lut[hi] - y_lut[lo]);
 }
 
+/* Series: VIN = 12 V (60 samples) */
 #define BUCK_EFF_VIN_12V_LEN (60U)
-static const float buck_eff_vin_12v_x_lut[BUCK_EFF_VIN_12V_LEN] = { 0.0101f, 0.0114f, /* ... */ 10.0000f };
-static const float buck_eff_vin_12v_y_lut[BUCK_EFF_VIN_12V_LEN] = { 62.1420f, 64.0815f, /* ... */ 86.7912f };
+static const float buck_eff_vin_12v_x_lut[BUCK_EFF_VIN_12V_LEN] = {
+    0.0101f, 0.0114f, 0.0128f, /* ... */ 10.0000f
+};
+static const float buck_eff_vin_12v_y_lut[BUCK_EFF_VIN_12V_LEN] = {
+    62.1420f, 64.0815f, 65.9102f, /* ... */ 86.7912f
+};
 
 static inline float buck_eff_vin_12v_eval(float x) {
     return buck_eff_lut_interp(buck_eff_vin_12v_x_lut, buck_eff_vin_12v_y_lut, BUCK_EFF_VIN_12V_LEN, x);
 }
-#endif
+
+#endif /* BUCK_EFF_LUT_H */
 ```
 
 </details>
 
 <details>
-<summary><b>📊 真实导出示例 2：IEEE 单栏出版级 Python（<code>matplotlib</code>）可运行复刻脚本</b></summary>
+<summary><strong>一键导出的 IEEE 单栏出版级 Python（<code>matplotlib</code>）复刻脚本</strong></summary>
 
 ```python
 # Generated by PlotSnap — IEEE Single-Column Publication Style
@@ -99,6 +143,8 @@ plt.rcParams.update({
     "font.size": 8.5,
     "xtick.direction": "in",
     "ytick.direction": "in",
+    "axes.linewidth": 0.8,
+    "lines.linewidth": 1.35,
 })
 
 fig, ax = plt.subplots(figsize=(3.5, 2.45), dpi=300)
@@ -110,85 +156,122 @@ ax.set_xlabel("Load Current (A)")
 ax.set_ylabel("Efficiency (%)")
 ax.minorticks_on()
 ax.grid(True, which="major", linestyle="--", linewidth=0.5, alpha=0.55)
-ax.legend(frameon=True, loc="best")
+ax.legend(frameon=True, framealpha=0.92, edgecolor="#cbd5e1", loc="best")
 fig.tight_layout()
 fig.savefig("plotsnap_figure.pdf", dpi=300, bbox_inches="tight")
 fig.savefig("plotsnap_figure.svg", dpi=300, bbox_inches="tight")
+plt.show()
+```
+
+</details>
+
+<details>
+<summary><strong>自动匹配坐标类型的 MATLAB 复刻脚本（自动选择 <code>plot</code> / <code>semilogx</code> / <code>semilogy</code> / <code>loglog</code>）</strong></summary>
+
+```matlab
+% Generated by PlotSnap — MATLAB Reproduction Script
+% Axes: X=log10, Y=linear (using semilogx)
+figure('Color', 'w', 'Position', [100, 100, 760, 500]);
+hold on;
+semilogx(vin_5_v_x, vin_5_v_y, 'LineWidth', 1.8, 'Color', [0.114, 0.306, 0.847], 'DisplayName', 'VIN = 5 V');
+semilogx(vin_12_v_x, vin_12_v_y, 'LineWidth', 1.8, 'Color', [0.863, 0.149, 0.149], 'DisplayName', 'VIN = 12 V');
+semilogx(vin_24_v_x, vin_24_v_y, 'LineWidth', 1.8, 'Color', [0.020, 0.588, 0.412], 'DisplayName', 'VIN = 24 V');
+hold off; grid on; grid minor; box on;
+xlabel('Load Current (A)', 'FontSize', 11);
+ylabel('Efficiency (%)', 'FontSize', 11);
+legend('Location', 'best');
+exportgraphics(gcf, 'plotsnap_figure.pdf', 'ContentType', 'vector');
 ```
 
 </details>
 
 ---
 
-## 30 秒零门槛上手（不用找图，打开即玩）
+## 与日常提数工具的定位对比
 
-PlotSnap 内置了 **2 张程序化高清渲染的工程/科研样例图**（无外链失效风险），点开即可体验完整提数闭环：
-
-1. 打开 **[在线 Demo](https://lentee3104.github.io/PlotSnap/)** —— 默认已载入 **DC-DC Buck 半对数效率曲线**。
-2. 点击 **一键对齐样例标定点**（或按 `C` 亲自配合 **10× 实时像素十字放大镜** 与方向键 `±0.5 px` 微调完成 4 点对数标定）。
-3. 按 `I` 切换 **取色追踪**，依次在 **蓝 / 红 / 绿** 三条曲线上各点一下 —— CIELAB 感知色差引擎会自动穿透密集的对数网格线，瞬间提取并叠加全部 3 条曲线。
-4. 切换到右侧 **导出** 标签，自由切换 **Python（IEEE / Nature / Datasheet）**、**MATLAB（自动 `semilogx`）**、**嵌入式 C LUT（`.h`）**、**CSV** 或 **JSON** 一键复制或下载。
-
-处理自己的图？截图后直接在页面按 **`Ctrl+V`** 即可秒开！
-
----
-
-## 为什么选择 PlotSnap？
-
-| 核心维度 | **PlotSnap** | 传统在线提数工具 | 肉眼读数 / 手动逐点点击 |
+| 使用需求 | 尺子估读 / 手动点像素 | 传统在线提数工具 | **PlotSnap** |
 | :--- | :---: | :---: | :---: |
-| **100% 本地零上传（保密图纸安全）** | ✅ 纯浏览器本地运行 | ⚠️ 往往需上传云端或含广告 | ✅ |
-| **原生半对数 / 双对数坐标支持** | ✅ 严格 `> 0` 校验 + Log10 均匀重采样 | ⚠️ 配置繁琐 | ❌ 极易读错数量级 |
-| **倾斜扫描件 2D 仿射纠偏** | ✅ 广义仿射基变换 + 实时正交误差 `Δ⊥` | ⚠️ 多为简单轴对齐插值 | ❌ |
-| **抗网格线 / 抗交叉自动追踪** | ✅ **CIELAB (`CIEDE2000 ΔE`)** + 彩度滤波 | ⚠️ 简单 RGB 欧氏距离易沾网格 | ❌ |
-| **10× 像素放大镜 + `±0.5 px` 微调** | ✅ 内置 | ⚠️ 仅基础放大 | ❌ |
-| **出版级 Python / MATLAB 复刻代码** | ✅ IEEE / Nature / Datasheet + 300 DPI PDF/SVG | ❌ 仅输出 CSV | ❌ |
-| **嵌入式 C99 LUT 查表数组 + 插值函数** | ✅ 硬件固件开箱即用 | ❌ | ❌ |
-| **免安装 + `Ctrl+V` 粘贴 + 中英双语** | ✅ 打开网页即用 | ⚠️ 参差不齐 | ❌ |
+| 打开速度与导入 | 耗时费眼 | 上传文件 / 常带广告或登录 | **1 秒即开 + `Ctrl+V` 贴图秒进** |
+| 保密图纸 / 离线零上传 | 本地 | 常经过第三方服务器 | **100% 纯前端本地计算，零上传** |
+| 半对数 / 双对数坐标 | 极易读错数量级 | 配置繁琐、易出非正值报错 | **原生 Log10 严格 `> 0` 校验 + 对数均匀重采样** |
+| 歪斜扫描件纠偏 | 无法补偿 | 多数仅做轴对齐线性插值 | **2D 广义仿射基变换 + 实时正交误差 `Δ⊥`** |
+| 密集灰黑网格抗干扰 | 纯肉眼 | 简单 RGB 欧氏距离易沾网格 | **CIELAB (`CIEDE2000 ΔE`) + 彩度滤波 + 掩码画笔** |
+| 出版级脚本 & MCU 固件导出 | 无 | 通常仅导出裸 CSV | **CSV / JSON / IEEE·Nature Python / MATLAB / C99 LUT** |
 
 ---
 
-## 硬核工程细节与实测精度基准
+## 内置程序化样例与实测数学精度基准
 
-数学与计算机视觉核心与前端 UI 严格解耦（`src/core/`），并通过 Vitest 自动化单测与合成真值端到端基准严格验证（`npm test`）：
+### 1. 内置高清样例（零外链失效风险）
 
-- **坐标正反变换闭环误差 `< 1e-9`**：覆盖 Linear、半对数与双对数跨越多个数量级（`1e-4 ~ 1e5`）的双向精确映射。
-- **2D 倾斜/剪切纠偏精度 `< 1e-9`**：实测 `3°` 旋转半对数坐标系与 `2.5°` 剪切畸变，精准恢复真实数据坐标并报告 `Δ⊥` 正交误差。
-- **CIELAB (`CIEDE2000`) 感知色差**：严格对齐 Sharma–Wu–Dalal (2005) 标准测试对，自然隔离灰/黑网格线与抗锯齿杂色。
-- **端到端合成真值提取误差 NRMSE `< 1%`**：在密集对数次网格线 Buck 曲线与 `3°` 倾斜交叉多曲线合成基准上，端到端提取归一化均方根误差严格 `< 1%`。
-- **精细交互微调**：支持 ROI 框选（`R`）、排除掩码画笔/橡皮擦（`B`/`E`，随手涂掉图例与文字干扰）、手动增改点（`A`）、点击/框选删点（`D`）及右侧实时 SVG 曲线对比预览。
+| 内置样例 | 坐标轴类型 | 模拟真实工程 / 科研挑战 |
+| :--- | :--- | :--- |
+| **硬件 Datasheet（Buck 半对数）** | `Log10 X (0.01–10 A)` × `Linear Y (60–100%)` | 3 条彩色效率曲线 + 密集对数次网格线 + 右下角同色图例框 |
+| **科研论文（多曲线交叉）** | `Linear X (0–100 min)` × `Linear Y (0–1.2 a.u.)` | 3 条互相交叉的实验动力学曲线 + 虚线科学网格 + 图例干扰 |
 
-### 常用快捷键
+### 2. Vitest 自动化精度验证（`npm test` 全部 16 项基准通过）
 
-| 快捷键 | 功能 |
-| :--- | :--- |
+| 核心验证项 | 基准指标 | 说明 |
+| :--- | :---: | :--- |
+| Linear / Log10 正反坐标映射闭环 | **`< 1e-9`** | 覆盖 `1e-4` 至 `1e5` 多数量级双向无损变换 |
+| 2D 倾斜 / 剪切仿射校正 | **`< 1e-9`** | 验证 `3°` 旋转半对数坐标系与 `2.5°` 剪切恢复，精准报告倾斜角与 `Δ⊥` |
+| CIEDE2000 感知色差引擎 | **匹配标准值** | 通过 Sharma–Wu–Dalal (2005) 参考测试对，强隔离彩色曲线与各灰度网格线 |
+| 端到端合成真值提取误差 | **NRMSE `< 1%`** | 含密集对数次网格线 Buck 曲线与 `3°` 倾斜交叉双曲线端到端还原 |
+
+> 右上角内置 **`中文 / EN`** 一键双语切换与 **快速上手引导弹窗**，开箱即用。
+
+---
+
+## 键盘快捷键
+
+| 快捷键 | 功能说明 |
+| :---: | :--- |
 | `V` / `空格 + 拖拽` | 平移与检视画布 |
 | `C` | 4 点坐标轴标定（`X1`、`X2`、`Y1`、`Y2`） |
 | `R` | 拖拽框选 ROI 有效数据区 |
 | `I` | CIELAB 取色自动追踪当前系列 |
-| `B` / `E` | 排除掩码画笔 / 掩码擦除 |
+| `B` / `E` | 排除掩码画笔 / 掩码擦除（屏蔽图例与文字） |
 | `A` / `D` | 手动增改点 / 单击或框选删除异常点 |
-| `方向键` | 当前选中锚点或数据点 `±0.5 px` 亚像素微调（`Shift`: `±5 px`） |
+| `方向键` | 选中锚点或数据点 `±0.5 px` 亚像素微调（按住 `Shift`: `±5 px`） |
 | `滚轮` / `F` / `1` | 光标中心无级缩放 / 适应视口 / 100% 缩放 |
 | `Ctrl + V` | 直接粘贴剪贴板截图 |
 
 ---
 
-## 本地开发
+## 工程架构与本地运行
+
+纯 TypeScript 数学与计算机视觉引擎位于 `src/core/`，与 React UI 严格解耦：
+
+```text
+src/
+├── core/
+│   ├── calibration.ts      # 2D 广义仿射基变换 + Linear/Log10 双向精确映射与倾斜诊断
+│   ├── colorSpace.ts       # sRGB <-> CIELAB (D65) 与 Sharma-Wu-Dalal CIEDE2000 ΔE
+│   ├── curveExtractor.ts   # ROI/掩码、网格抑制、列亚像素质心、种子/DP 脊线追踪、去跳变与重采样
+│   ├── exporters.ts        # CSV / JSON / Python (IEEE·Nature·Datasheet) / MATLAB / C99 LUT
+│   └── __tests__/          # 16 项 Vitest 精度与合成真值端到端测试（NRMSE < 1%）
+├── data/samplePlots.ts     # HTML5 Canvas 程序化高清工程与科研样例生成器
+├── components/             # 精密仪器暗色工作台 UI（画布 + 10× 放大镜 + 实时 SVG 还原图）
+└── i18n/                   # 完整中/英双语词典
+```
 
 ```bash
 git clone https://github.com/lentee3104/PlotSnap.git
 cd PlotSnap
 npm install
-npm run dev      # 启动本地开发服务
-npm test         # 运行数学精度与端到端提取测试
-npm run build    # 类型检查 (tsc --noEmit) 与生产构建
+npm run dev          # 启动本地开发服务
+npx tsc --noEmit     # TypeScript 严格类型检查
+npm test             # 运行全部 16 项 Vitest 数学与提取基准测试
+npm run build        # 构建生产包（已适配 GitHub Pages /PlotSnap/ 子路径）
 ```
 
 ---
 
-## 如果帮到了你
+## 参与贡献 & 点赞支持
 
-如果 **PlotSnap** 帮你省下了对着芯片 Datasheet 眯眼读数或从论文 PDF 手点 150 个数据点的时间，欢迎给仓库点一颗 **⭐ Star**，让更多硬件工程师和科研人看到它！
+- 希望新增更多出版模板（如 **Science / Elsevier 双栏**、**Origin / Julia / R ggplot2 导出**）或极坐标 / 柱状图提数模式？欢迎提 Issue 或直接提交 PR！
+- 如果 PlotSnap 帮你省下了哪怕一次对着芯片 Datasheet 眯眼读数，或帮你 5 分钟复刻完审稿人要的对比图，欢迎点一颗 **⭐ Star**，让更多硬件工程师和科研人看到它。
 
-基于 [MIT License](./LICENSE) 开源 © 2026 `lentee3104`。
+## 开源协议
+
+本项目基于 [MIT License](./LICENSE) 开源 © 2026 `lentee3104`。
