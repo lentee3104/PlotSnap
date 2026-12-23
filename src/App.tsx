@@ -320,6 +320,9 @@ export const App: React.FC = () => {
   // Global keyboard shortcuts & ±0.5px Arrow key micro-nudge
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) {
+        return;
+      }
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||

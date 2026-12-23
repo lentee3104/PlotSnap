@@ -158,6 +158,7 @@ export const CanvasWorkspace = React.forwardRef<CanvasWorkspaceHandle, CanvasWor
     // Spacebar temporary pan
     useEffect(() => {
       const onKeyDown = (e: KeyboardEvent) => {
+        if (document.querySelector('dialog[open]')) return;
         if (e.code === 'Space' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
           e.preventDefault();
           setSpacePressed(true);
@@ -1136,7 +1137,10 @@ export const CanvasWorkspace = React.forwardRef<CanvasWorkspaceHandle, CanvasWor
 
         {/* Bottom-Right Zoom Pill Controls */}
         {imageBuffer && (
-          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1 p-1 rounded-lg bg-[#0b111d]/92 border border-slate-800 backdrop-blur-sm shadow-lg text-xs">
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
+            className="absolute bottom-3 right-3 z-20 flex items-center gap-1 p-1 rounded-lg bg-[#0b111d]/92 border border-slate-800 backdrop-blur-sm shadow-lg text-xs"
+          >
             <button
               type="button"
               onClick={() =>

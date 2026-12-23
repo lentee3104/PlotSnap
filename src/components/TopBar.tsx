@@ -6,6 +6,7 @@ import {
   Upload,
   Keyboard,
   BookOpen,
+  X,
   Languages,
   Sparkles,
   LineChart,
@@ -162,27 +163,53 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <button
           type="button"
+          data-testid="guide-open-btn"
           onClick={() => guide.current?.showModal()}
           title={t.guide.title}
           aria-label={t.guide.title}
-          className="flex items-center gap-1 p-1.5 text-xs text-slate-200 hover:bg-slate-800 cursor-pointer"
+          className="inline-flex items-center gap-1.5 p-1.5 xl:px-2.5 xl:py-1 rounded-md text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 transition-colors cursor-pointer"
         >
-          <BookOpen className="size-4" />
+          <BookOpen className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden xl:inline">{t.guide.title}</span>
         </button>
         <dialog
           ref={guide}
+          tabIndex={-1}
           aria-labelledby="guide-title"
           onKeyDown={(event) => event.stopPropagation()}
-          className="m-auto w-md max-w-[92vw] max-h-[85vh] overflow-auto rounded-md border border-slate-700 bg-slate-900 p-6 text-slate-100 backdrop:bg-black/60 select-text"
+          onClick={(event) => {
+            if (event.target === guide.current) {
+              guide.current?.close();
+            }
+          }}
+          className="m-auto w-[92vw] max-w-md max-h-[85vh] p-0 rounded-xl border border-slate-700/80 bg-[#0f1624] text-slate-100 shadow-2xl overflow-hidden backdrop:bg-black/65 backdrop:backdrop-blur-xs select-text"
         >
-          <h2 id="guide-title" className="font-semibold">{t.guide.title}</h2>
-          <ol className="list-decimal pl-5 my-5 space-y-3 text-sm leading-relaxed text-slate-300 marker:text-sky-300">
-            {t.guide.steps.map(step => <li key={step}>{step}</li>)}
-          </ol>
-          <form method="dialog" className="text-right">
-            <button className="rounded bg-slate-700 px-3 py-1 text-sm cursor-pointer">{t.actions.close}</button>
-          </form>
+          <div className="flex flex-col max-h-[85vh]">
+            <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <BookOpen className="w-4 h-4 text-sky-400" />
+                <h2 id="guide-title">{t.guide.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => guide.current?.close()}
+                aria-label={t.actions.close}
+                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <ol className="list-decimal pl-9 pr-5 py-4 space-y-3 text-xs leading-relaxed text-slate-300 marker:text-sky-400 marker:font-mono overflow-y-auto">
+              {t.guide.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <form method="dialog" className="px-4 py-2.5 border-t border-slate-800 flex justify-end bg-[#0b101a] shrink-0">
+              <button className="px-3 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer">
+                {t.actions.close}
+              </button>
+            </form>
+          </div>
         </dialog>
 
         <button
