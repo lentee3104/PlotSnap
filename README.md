@@ -2,118 +2,206 @@
 
 # PlotSnap
 
-**Local-First Scientific & Engineering Plot Digitizer & Publication-Grade Code Generator**
+**Turn any datasheet curve or research figure screenshot into sub-pixel data, publication-ready Python/MATLAB scripts, or an MCU C lookup table — in 30 seconds, 100% locally.**
 
-*Reverse-engineer datasheet curves and research plots into sub-pixel data, reproducible Python/MATLAB scripts, and ready-to-compile embedded C lookup tables — 100% in your browser with zero uploads.*
+*No cloud upload. No signup. No hand-clicking 200 dots.*
 
-[Live Demo](https://lentee3104.github.io/PlotSnap/) · [简体中文文档](./README.zh-CN.md) · [Report Issue](https://github.com/lentee3104/PlotSnap/issues)
+[🚀 **Launch Live Demo**](https://lentee3104.github.io/PlotSnap/) · [🇨🇳 简体中文文档](./README.zh-CN.md) · [🐛 Report Issue](https://github.com/lentee3104/PlotSnap/issues)
 
 [![Deploy to GitHub Pages](https://github.com/lentee3104/PlotSnap/actions/workflows/deploy.yml/badge.svg)](https://github.com/lentee3104/PlotSnap/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](https://www.typescriptlang.org/)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Zero%20Upload-10b981.svg)](#why-plotsnap)
+[![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20%C2%B7%20Zero%20Upload-10b981.svg)](#4-nda-datasheets--unpublished-lab-data)
+
+<br />
+
+<img src="./docs/screenshots/hero-extraction.png" alt="PlotSnap digitizing a semi-log DC-DC Buck converter efficiency datasheet curve with 3 auto-tracked series and live reconstructed preview" width="100%" />
+
+<sub><em>Real screenshot: 3-curve semi-log Buck datasheet digitized directly over dense logarithmic gridlines in seconds, with sub-pixel overlay verification and live reconstructed preview.</em></sub>
 
 </div>
 
 ---
 
-## Why PlotSnap?
+## Where Will You Actually Use PlotSnap?
 
-Hardware engineers frequently need to pull efficiency, I-V, thermal derating, or Bode plots out of silicon datasheets, while researchers routinely digitize reference figures from PDFs to benchmark new results. Existing tools often struggle with **logarithmic axes**, get fooled by **gray/black gridlines**, require **cloud uploads** of proprietary plots, or stop at a raw CSV.
+If you have ever stared at a PDF graph wishing someone had attached the raw `.csv`, **PlotSnap was built for you**:
 
-**PlotSnap** is built from the ground up as a precision scientific workbench running completely client-side:
+### ⚡ 1. Hardware & Power Electronics Engineers — *Extract Datasheet Curves & Ship Firmware LUTs*
+- **Power & Analog Design**: Pull **DC-DC Buck/Boost Efficiency vs. Load Current (`0.01 A – 10 A` semi-log)**, **LDO PSRR**, **Op-Amp Bode Plots**, or **Ferrite Bead Impedance (`log-log`)** straight out of TI / ADI / Infineon / MPS PDF datasheets to run thermal loss budgets and BOM comparisons in Excel or Python.
+- **Direct-to-MCU Firmware Lookup Tables**: Need to implement an **NTC thermistor `R–T` curve**, **MOSFET `RDS(on)` vs. `Tj`**, **battery discharge curve**, or **sensor nonlinearity compensation** in C? Click the curve once and export a ready-to-compile **`const float[]` C99 header (`lut.h`)** with a zero-malloc, clamped `O(log N)` binary-search interpolator — paste straight into STM32 / ESP32 / nRF firmware instead of hand-typing 60 floats.
 
-- **Zero-Friction Built-in HD Samples**: Launch and test immediately with two procedurally rendered high-resolution plots (zero broken image links):
-  - **Hardware Datasheet Sample**: Synchronous Buck converter Efficiency vs. Load Current (Semi-Log X `0.01 A – 10 A` with minor log gridlines, Linear Y `60% – 100%`, 3 `VIN` curves).
-  - **Scientific Paper Sample**: Multi-series intersecting experimental kinetics curves on linear axes with dashed grids.
-- **2D Affine & Log10 Calibration Engine**:
-  - 4-point calibration (`X1`, `X2`, `Y1`, `Y2`) with a floating **10× live pixel crosshair loupe** and `±0.5 px` arrow-key micro-nudging (`Shift + Arrow` for `±5 px`).
-  - Independent **Linear** and **Log10** scaling on X and Y with strict `> 0` validation.
-  - **Generalized 2D affine basis transform** compensates rotated or sheared scans and reports real-time tilt angle and axis orthogonality error (`Δ⊥`).
-- **CIELAB Perceptual Curve Tracking (Anti-Gridline & Anti-Crossing)**:
-  - Click any curve to sample its core pigment and segment it in **CIE L\*a\*b\* (`CIEDE2000 ΔE`)** space — naturally separating colored traces from gray/black gridlines and anti-aliasing fringes.
-  - **ROI Box** selection + **Exclusion Mask Brush/Eraser** to mask out legends, text callouts, and annotations.
-  - Sub-pixel column weighted centroids + seed-guided / DP ridge tracking + detrended jump-outlier filtering + optional Gaussian smoothing + configurable **Linear / Log10 uniform resampling**.
-  - Interactive manual node add/drag/delete (click or marquee box) with live translucent overlay and real-time reconstructed SVG comparison chart.
-- **Publication-Grade & Firmware-Ready One-Click Export**:
-  - **CSV**: Paired columns or aligned shared-X grid, configurable decimal precision & Fixed/Scientific/Auto notation.
-  - **JSON**: Structured schema including calibration anchors, 2D affine diagnostics, and sorted series points.
-  - **Python (`matplotlib`)**: Self-contained runnable script matching `xscale('log')` / `yscale('log')`, with 3 publication templates (**IEEE Single-Column**, **Nature Minimalist**, **Hardware Datasheet Engineering**) and 300 DPI PDF/SVG/PNG save statements.
-  - **MATLAB**: Automatically picks `plot`, `semilogx`, `semilogy`, or `loglog` with vector PDF `exportgraphics()`.
-  - **Embedded C LUT (`const float[]` / `const double[]`)**: Generates strictly ascending C99 lookup arrays plus a zero-malloc, clamped `O(log N)` binary-search linear interpolation function ready to paste directly into MCU firmware.
-- **Instant Bilingual UI**: Switch seamlessly between **English** and **简体中文**.
+### 🔬 2. Academic Researchers & Grad Students — *Re-Plot Paper Baselines Without Raw Data*
+- **Benchmarking Against Prior Work**: Reviewers want your new method plotted on the same axes as 3 prior IEEE / Nature / Science / arXiv papers — none of which released raw CSVs. Paste the paper screenshots (`Ctrl+V`), extract every baseline onto a single **Aligned Shared-X CSV**, and overlay your own results cleanly.
+- **Submission-Ready Figures in One Click**: Export a self-contained runnable **Python (`matplotlib`)** script pre-styled in **IEEE Single-Column** (`3.5"` serif, inward ticks), **Nature Minimalist** (clean spines), or **Datasheet Engineering** templates — complete with `xscale("log")` and **300 DPI `.pdf` / `.svg` / `.png`** output.
+- **Old Scanned Papers**: Even if a PDF scan is **tilted 2°–3° or mildly sheared**, PlotSnap's 2D generalized affine calibration compensates the rotation automatically and displays real-time orthogonality diagnostics (`Δ⊥`).
+
+### 🎛️ 3. Simulation, Control & Mechanical Engineers — *Handbook Curves Into Models*
+- Digitize **motor torque–speed curves**, **pump H–Q characteristics**, **airfoil `Cl/Cd` polars**, **B–H hysteresis loops**, or **material S–N fatigue curves** from handbooks directly into **MATLAB** (`plot` / `semilogx` / `semilogy` / `loglog` auto-selected), Simulink lookup blocks, or Python/SPICE scripts.
+
+### 🛡️ 4. NDA Datasheets & Unpublished Lab Data — *100% Client-Side Privacy*
+- Pre-silicon vendor datasheets, proprietary test bench captures, and unpublished manuscript plots **never leave your browser**. PlotSnap has **zero backend, zero analytics, and zero file upload** — everything executes purely in local browser memory.
 
 ---
 
-## Quick Workflow
+## From Screenshot to Ready-to-Use Code (Real Output)
 
-1. **Load a Plot**: Use one of the built-in HD sample plots, click **Open Image**, drag & drop a PNG/JPG/WebP, or press `Ctrl+V` to paste a screenshot directly from your clipboard.
-2. **4-Point Calibration (`C`)**: Select Linear or Log10 per axis, enter tick values, and place `X1`, `X2`, `Y1`, `Y2` with the 10× pixel loupe (use Arrow keys for `±0.5 px` alignment).
-3. **Select ROI (`R`) & Mask Legends (`B` / `E`)**: Drag around the plot data frame (or click *Fit ROI to Axes*) and brush over legends or labels if needed.
-4. **Auto-Track Curves (`I`)**: Click directly on each curve to sample its CIELAB color and extract it. Adjust `ΔE` tolerance, smoothing, or Linear/Log10 resampling count in real time. Fine-tune individual nodes with `A` (Add/Drag) or `D` (Delete).
-5. **Export**: Switch to the **Export** tab to copy or download CSV, JSON, Python (`matplotlib`), MATLAB, or Embedded C LUT code.
+<img src="./docs/screenshots/export-clut.png" alt="PlotSnap exporting extracted Buck efficiency curves directly into embedded C99 lookup tables" width="100%" />
+
+<details open>
+<summary><b>🔩 Example 1: Embedded C99 LUT generated directly from a Datasheet curve (click to toggle)</b></summary>
+
+```c
+/* Generated by PlotSnap — Embedded C Lookup Table (LUT) */
+#ifndef BUCK_EFF_LUT_H
+#define BUCK_EFF_LUT_H
+
+#include <stddef.h>
+
+static inline float buck_eff_lut_interp(
+    const float *x_lut, const float *y_lut, size_t len, float x
+) {
+    if (len == 0U || x_lut == NULL || y_lut == NULL) return 0.0f;
+    if (len == 1U || x <= x_lut[0]) return y_lut[0];
+    if (x >= x_lut[len - 1U]) return y_lut[len - 1U];
+    size_t lo = 0U, hi = len - 1U;
+    while ((hi - lo) > 1U) {
+        size_t mid = lo + ((hi - lo) >> 1U);
+        if (x_lut[mid] <= x) lo = mid; else hi = mid;
+    }
+    const float dx = x_lut[hi] - x_lut[lo];
+    return (dx <= 0.0f) ? y_lut[lo] : y_lut[lo] + ((x - x_lut[lo]) / dx) * (y_lut[hi] - y_lut[lo]);
+}
+
+#define BUCK_EFF_VIN_12V_LEN (60U)
+static const float buck_eff_vin_12v_x_lut[BUCK_EFF_VIN_12V_LEN] = { 0.0101f, 0.0114f, /* ... */ 10.0000f };
+static const float buck_eff_vin_12v_y_lut[BUCK_EFF_VIN_12V_LEN] = { 62.1420f, 64.0815f, /* ... */ 86.7912f };
+
+static inline float buck_eff_vin_12v_eval(float x) {
+    return buck_eff_lut_interp(buck_eff_vin_12v_x_lut, buck_eff_vin_12v_y_lut, BUCK_EFF_VIN_12V_LEN, x);
+}
+#endif
+```
+
+</details>
+
+<details>
+<summary><b>📊 Example 2: IEEE Single-Column Python (<code>matplotlib</code>) reproduction script</b></summary>
+
+```python
+# Generated by PlotSnap — IEEE Single-Column Publication Style
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.serif": ["Times New Roman", "DejaVu Serif"],
+    "font.size": 8.5,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+})
+
+fig, ax = plt.subplots(figsize=(3.5, 2.45), dpi=300)
+ax.plot(vin_5_v_x, vin_5_v_y, color="#1d4ed8", label="VIN = 5 V")
+ax.plot(vin_12_v_x, vin_12_v_y, color="#dc2626", label="VIN = 12 V")
+ax.plot(vin_24_v_x, vin_24_v_y, color="#059669", label="VIN = 24 V")
+ax.set_xscale("log")
+ax.set_xlabel("Load Current (A)")
+ax.set_ylabel("Efficiency (%)")
+ax.minorticks_on()
+ax.grid(True, which="major", linestyle="--", linewidth=0.5, alpha=0.55)
+ax.legend(frameon=True, loc="best")
+fig.tight_layout()
+fig.savefig("plotsnap_figure.pdf", dpi=300, bbox_inches="tight")
+fig.savefig("plotsnap_figure.svg", dpi=300, bbox_inches="tight")
+```
+
+</details>
+
+---
+
+## Try It in 30 Seconds (No Image Needed)
+
+PlotSnap ships with **two procedurally generated HD sample plots** built directly into the app so you can experience the entire pipeline right now:
+
+1. Open the **[Live Demo](https://lentee3104.github.io/PlotSnap/)** — the **Semi-Log Buck Datasheet** sample loads automatically.
+2. Click **Auto-Snap Sample Anchors** (or press `C` and place `X1/X2/Y1/Y2` yourself with the **10× pixel loupe** and `±0.5 px` arrow-key nudging).
+3. Press `I` (**Track**), click the **blue**, **red**, and **green** curves — watch CIELAB `ΔE` tracking lock onto all 3 traces right across dense log gridlines.
+4. Switch to the **Export** tab to inspect and copy **Python (IEEE / Nature / Datasheet)**, **MATLAB (`semilogx`)**, **Embedded C LUT (`.h`)**, **CSV**, or **JSON**.
+
+Ready for your own plot? Just take a screenshot and hit **`Ctrl+V`** anywhere in the window.
+
+---
+
+## How PlotSnap Compares
+
+| Capability | **PlotSnap** | Traditional Online Digitizers | Manual Clicking / Eyeballing |
+| :--- | :---: | :---: | :---: |
+| **100% Local / Zero Upload (NDA-Safe)** | ✅ Pure client-side | ⚠️ Often cloud-hosted / ads | ✅ |
+| **Native Semi-Log & Log-Log Calibration** | ✅ Strict `> 0` validation + Log10 resampling | ⚠️ Mixed UX | ❌ Error-prone |
+| **2D Tilt / Rotation Scan Compensation** | ✅ Generalized affine basis + `Δ⊥` diagnostics | ⚠️ Mostly axis-aligned | ❌ |
+| **Anti-Gridline Color Tracking** | ✅ **CIELAB (`CIEDE2000 ΔE`)** + chroma filter | ⚠️ Basic RGB Euclidean distance | ❌ |
+| **10× Live Crosshair Loupe + `±0.5 px` Nudge** | ✅ Built-in | ⚠️ Basic zoom | ❌ |
+| **Publication Python (`matplotlib`) & MATLAB Export** | ✅ IEEE / Nature / Datasheet + 300 DPI PDF/SVG | ❌ CSV only | ❌ |
+| **Embedded C99 LUT + Binary-Search Interpolation** | ✅ Ready for MCU firmware | ❌ | ❌ |
+| **Zero-Install + `Ctrl+V` Paste + Bilingual (EN/中文)** | ✅ Instant browser workbench | ⚠️ Varies | ❌ |
+
+---
+
+## Core Engineering Highlights & Verified Accuracy
+
+The math and computer-vision kernel is strictly decoupled from the UI (`src/core/`) and verified by automated Vitest unit & synthetic ground-truth benchmarks (`npm test`):
+
+- **Sub-Nanometer Mathematical Precision**: Linear, Semi-Log, and Log-Log forward/inverse coordinate round-trips verified at **`< 1e-9` error** across multi-decade ranges (`1e-4` to `1e5`).
+- **2D Affine Tilt Compensation**: Verified on `3°`-rotated semi-log frames and `2.5°`-sheared scans with exact tilt angle and orthogonality (`Δ⊥`) reporting and **`< 1e-9`** recovery error.
+- **Perceptual CIELAB (`CIEDE2000`) Tracking**: Verified against Sharma–Wu–Dalal (2005) reference pairs; cleanly separates colored traces from neutral gray/black gridlines and anti-aliased edges without needing manual color-channel tweaking.
+- **Synthetic End-to-End Accuracy `< 1%` NRMSE**: Headless tests rasterize known analytical curves (Buck efficiency with dense log minor gridlines + `3°`-tilted intersecting kinetics curves) and verify end-to-end extracted Normalized RMSE **`< 1%`**.
+- **Interactive Refinement**: ROI box (`R`), exclusion mask brush/eraser (`B`/`E`) to paint out legends or text callouts, click-to-add / drag-to-move nodes (`A`), click or marquee-box delete (`D`), and live SVG curve preview.
 
 ### Keyboard Shortcuts
 
 | Key | Action |
 | :--- | :--- |
 | `V` / `Space + Drag` | Pan & inspect canvas |
-| `C` | 4-Point Axis Calibration |
-| `R` | ROI box selection |
-| `I` | CIELAB Color Track (auto-extract) |
+| `C` | 4-Point Axis Calibration (`X1`, `X2`, `Y1`, `Y2`) |
+| `R` | Drag ROI data region |
+| `I` | CIELAB Color Track (auto-extract active series) |
 | `B` / `E` | Exclusion Mask Brush / Eraser |
-| `A` / `D` | Add & Drag points / Delete points |
-| `Arrow Keys` | Sub-pixel nudge selected anchor or node `±0.5 px` (`Shift`: `±5 px`) |
+| `A` / `D` | Add & drag points / Click or box-delete points |
+| `Arrow Keys` | Micro-nudge selected anchor or node `±0.5 px` (`Shift`: `±5 px`) |
 | `Wheel` / `F` / `1` | Cursor-centered zoom / Fit to view / 100% zoom |
-| `Ctrl + V` | Paste image directly from clipboard |
+| `Ctrl + V` | Paste plot screenshot directly from clipboard |
 
 ---
 
-## Architecture & Numerical Accuracy
+## Architecture & Local Development
 
-The computational kernel is strictly decoupled from the React UI layer and verified by headless Vitest unit and synthetic end-to-end benchmarks:
-
-| Module | Responsibility |
-| :--- | :--- |
-| `src/core/calibration.ts` | Generalized 2D affine basis calibration, Linear / Log10 exact bidirectional mapping, tilt & orthogonality diagnostics |
-| `src/core/colorSpace.ts` | sRGB ↔ CIE XYZ (D65) ↔ CIELAB conversion, exact Sharma-Wu-Dalal CIEDE2000 (`ΔE00`), chroma filtering |
-| `src/core/curveExtractor.ts` | ROI & mask segmentation, straight gridline suppression, sub-pixel column centroids, seed/DP ridge tracking, detrended jump filter, Gaussian smoothing, Linear/Log10 resampling |
-| `src/core/exporters.ts` | CSV, JSON, Python (`matplotlib` IEEE/Nature/Datasheet), MATLAB, and C99 LUT (`const float[]` + binary-search interpolation) generators |
-| `src/data/samplePlots.ts` | Deterministic HTML5 Canvas procedural HD engineering & scientific plot generators |
-| `src/i18n/` | Instant English & Simplified Chinese localization |
-
-### Verified Precision Benchmarks (`npm test`)
-
-- **Linear & Log10 round-trip coordinate error**: `< 1e-9` across multi-decade ranges (`1e-4` to `1e5`).
-- **Rotated / tilted coordinate frame compensation (`3°` rotation & `2.5°` shear)**: exact recovery within `< 1e-9` relative error with exact tilt & orthogonality diagnostics.
-- **CIEDE2000 reference fidelity**: verified against Sharma, Wu & Dalal (2005) benchmark pairs and colored-curve vs. gray-gridline separation.
-- **End-to-end synthetic ground-truth extraction**: `< 1%` normalized RMSE on both dense-gridline semi-log Buck converter plots and `3°`-tilted intersecting scientific curves.
-
----
-
-## Local Development
+```text
+src/
+├── core/
+│   ├── calibration.ts      # Generalized 2D affine + Linear/Log10 bidirectional engine
+│   ├── colorSpace.ts       # sRGB <-> CIELAB (D65) & exact CIEDE2000 ΔE
+│   ├── curveExtractor.ts   # ROI/mask, grid suppression, sub-pixel centroids, ridge tracking, resampling
+│   ├── exporters.ts        # CSV, JSON, Python (IEEE/Nature/Datasheet), MATLAB, Embedded C99 LUT
+│   └── __tests__/          # Vitest mathematical precision & synthetic NRMSE < 1% benchmarks
+├── data/samplePlots.ts     # Procedural HD HTML5 Canvas engineering & scientific samples
+├── components/             # Precision workbench UI (Canvas + 10× Loupe + Inspector + Live SVG Chart)
+└── i18n/                   # Instant English & Simplified Chinese localization
+```
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/lentee3104/PlotSnap.git
 cd PlotSnap
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local development server
-npm run dev
-
-# 4. Run unit & accuracy test suite
-npm test
-
-# 5. Typecheck & build for production
-npx tsc --noEmit
-npm run build
+npm run dev      # Start local dev server
+npm test         # Run Vitest precision & extraction benchmarks
+npm run build    # Typecheck (tsc --noEmit) & production build
 ```
 
 ---
 
-## License
+## Support the Project
+
+If **PlotSnap** saved you from squinting at a datasheet or manually clicking 150 points out of a paper PDF, consider giving it a **⭐ Star** on GitHub — it helps more hardware engineers and researchers discover it!
 
 Released under the [MIT License](./LICENSE) © 2026 `lentee3104`.
